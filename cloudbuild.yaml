@@ -1,0 +1,32 @@
+steps:
+  # Paso 1: Mensaje inicial
+  - name: "gcr.io/cloud-builders/bash"
+    args:
+      - "-c"
+      - echo "Hola clase, esto es una prueba para la asignatura de Diseño e Implantación de Servidores con Google Cloud Build"
+
+  # Paso 2: Crear un archivo de prueba
+  - name: "gcr.io/cloud-builders/bash"
+    args:
+      - "-c"
+      - echo "Este archivo fue generado automáticamente por Cloud Build" > mensaje.txt
+
+  # Paso 3: Mostrar el contenido creado
+  - name: "gcr.io/cloud-builders/gsutil"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - "ls -l && echo 'Contenido del archivo mensaje.txt:' && cat mensaje.txt"
+
+  # Paso 4: Ejecutar un pequeño script (simulación de proceso)
+  - name: "gcr.io/cloud-builders/bash"
+    args:
+      - "-c"
+      - |
+          echo "Iniciando pequeño script..."
+          for i in 1 2 3; do
+            echo "Paso $i completado"
+            sleep 1
+          done
+          echo "Script finalizado"
+
